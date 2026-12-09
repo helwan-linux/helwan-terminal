@@ -1,9 +1,17 @@
 [Desktop Entry]
 Name=Helwan Terminal
+GenericName=Terminal
 Comment=A powerful terminal emulator developed at Helwan University
 Exec=helwan-terminal
 Icon=helwan-terminal
 Terminal=false
 Type=Application
 Categories=System;TerminalEmulator;Utility;
+Keywords=shell;prompt;command;commandline;cmd;terminal;console;
 StartupNotify=true
+StartupWMClass=helwan-terminal
+Actions=new-window;
+
+[Desktop Action new-window]
+Name=New Window
+Exec=helwan-terminal

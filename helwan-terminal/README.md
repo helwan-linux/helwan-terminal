@@ -36,6 +36,15 @@ Helwan Terminal is proudly developed at **Helwan Linux**, focusing on the "Keep 
 
 A minimalist, lightweight terminal emulator built for the Helwan Linux distribution. Developed with the KISS (Keep It Simple, Stupid) philosophy, it focuses on efficiency, performance, and seamless integration with the Helwan desktop environments[cite: 2, 5].
 
+## What's new in 0.2.0
+
+- **Works with everything on your system:** the shell is auto-detected (`$SHELL`), `/etc/bash.bashrc` and bash-completion are loaded again, `TERM`/`COLORTERM=truecolor` are set, and `helwan-terminal -e CMD ...` is compatible with xterm / `x-terminal-emulator` callers (`--working-directory`, `--title`, `--hold` too).
+- **One universal commands script:** the package manager is detected automatically (pacman, apt, dnf/yum, zypper, apk, xbps); AUR helper detected (yay, paru, pikaur, trizen). Override with `HELWAN_PM=...`; `HELWAN_ASSUME_YES=1` skips confirmations.
+- **Real system commands keep working:** `ip route`, `install -Dm755 ...`, `service nginx restart`, `help cd`, `shutdown -h +5` ... go to the real program; the Helwan meaning is used only for the plain form.
+- **Beautiful:** 8 color schemes, true background transparency (text stays crisp), themed tab bar, scrollbar, clickable links (Ctrl+click), drag & drop files, tab titles and "new tab in same directory".
+- **Shortcuts:** Ctrl+Shift+T/W/N, Ctrl+PgUp/PgDn, Alt+1..9, F11, Ctrl+Shift+C/V/A, Ctrl +/-/0 or Ctrl+wheel. They work with any keyboard layout (Arabic included).
+- Set `HELWAN_FANCY_PROMPT=0` to keep your own prompt (a custom colored prompt / starship is never overwritten).
+
 ## Technical Overview
 - **Language:** Written in C for optimal performance.
 - **Dependencies:** Built using GTK3 modules for a lightweight graphical interface[cite: 5].

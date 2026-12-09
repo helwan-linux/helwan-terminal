@@ -7,11 +7,14 @@ void on_about_button_clicked(GtkButton *button, HelwanTerminalWindow *window) {
 
     gtk_show_about_dialog(GTK_WINDOW(window),
         "program-name", "Helwan Terminal",
-        "version", "0.1.5",
-        "copyright", "© 2025 Helwan Linux",
+        "version", HELWAN_VERSION,
+        "copyright", "© 2025-2026 Helwan Linux",
         "comments", "A powerful terminal emulator developed at Helwan Linux.\n\n"
                     "• Copy/Paste: Ctrl + Shift + C / V\n"
-                    "• Zoom: Ctrl + + / - / 0\n"
+                    "• Tabs: Ctrl + Shift + T / W, Alt + 1..9\n"
+                    "• New window: Ctrl + Shift + N, Fullscreen: F11\n"
+                    "• Zoom: Ctrl + + / - / 0 (or Ctrl + mouse wheel)\n"
+                    "• Open link: Ctrl + click\n"
                     "• Settings: Click the settings icon in the top bar\n"
                     "• New Tab: Click the plus icon to start a new session",
         "website", "https://github.com/helwan-linux/helwan-terminal",

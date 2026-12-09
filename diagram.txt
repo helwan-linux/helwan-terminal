@@ -17,9 +17,7 @@ https://github.com/helwan-linux/helwan-terminal
     ├── 📄 LICENSE
     ├── 📄 README.md
     ├── 📁 data
-    │   ├── 📄 helwan-commands-arch.sh
-    │   ├── 📄 helwan-commands-debian.sh
-    │   ├── 📄 helwan-commands-redhat.sh
+    │   ├── 📄 helwan-commands.sh
     │   ├── 📄 helwan-terminal.desktop
     │   ├── 📄 helwan-terminal.gschema.xml
     │   └── 📁 icons
@@ -35,11 +33,13 @@ https://github.com/helwan-linux/helwan-terminal
     ├── 📄 meson_options.txt
     └── 📁 src
         ├── 📄 about.c
+        ├── 📄 config.c
         ├── 📄 font_settings.c
         ├── 📄 key_events.c
         ├── 📄 main.c
         ├── 📄 mouse_events.c
         ├── 📄 preferences.c
         ├── 📄 tabs.c
+        ├── 📄 themes.c
         ├── 📄 terminal_window.c
         └── 📄 terminal_window.h

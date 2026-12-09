@@ -1,15 +1,23 @@
 project('helwan-terminal', 'c',
-  version : '0.1.5',
-  default_options : ['c_std=gnu11'])
+  version : '0.2.0',
+  default_options : ['c_std=gnu11', 'warning_level=1'])
 
 # المكتبات المطلوبة
-gtk_dep = dependency('gtk+-3.0')
+gtk_dep = dependency('gtk+-3.0', version: '>=3.22')
 vte_dep = dependency('vte-2.91', version: '>=0.50.0', required: true)
 gio_dep = dependency('gio-unix-2.0')
 
-# قائمة ملفات المصدر (تطابق تماماً المخطط الشجري)
+datadir = get_option('prefix') / get_option('datadir')
+
+add_project_arguments(
+  '-DHELWAN_VERSION="@0@"'.format(meson.project_version()),
+  '-DHELWAN_DATADIR="@0@"'.format(datadir),
+  language : 'c')
+
 source_files = [
   'src/main.c',
+  'src/config.c',
+  'src/themes.c',
   'src/terminal_window.c',
   'src/tabs.c',
   'src/key_events.c',
@@ -44,12 +52,8 @@ install_data(
   rename : 'helwan-terminal.png'
 )
 
-# اختيار ملف الأوامر بناءً على التوزيعة المستهدفة
-distro = get_option('distro')
-commands_file = 'data/helwan-commands-' + distro + '.sh'
-
+# سكربت الأوامر الموحد: يكتشف مدير الحزم تلقائياً (pacman/apt/dnf/zypper/apk/xbps)
 install_data(
-  commands_file,
-  install_dir : join_paths(get_option('datadir'), 'helwan-terminal'),
-  rename : 'helwan-commands.sh'
+  'data/helwan-commands.sh',
+  install_dir : join_paths(get_option('datadir'), 'helwan-terminal')
 )

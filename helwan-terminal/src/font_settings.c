@@ -1,78 +1,50 @@
 #include "terminal_window.h"
-#include <gtk/gtk.h>
-#include <vte/vte.h>
-#include <pango/pangocairo.h>
-#include <gio/gio.h>
 #include <string.h>
-#include <stdlib.h>
 
-// المتغيرات العامة (موجودة في helwan_terminal_window.c)
-extern GSettings *settings;
-extern gchar *cached_font_string;
+static gchar *cached_font_string = NULL;
 
-// دالة لتطبيق إعدادات الخط على VTE
-void apply_font_settings(VteTerminal *terminal, const char *font_family, double font_size) {
-    PangoFontDescription *font_desc = pango_font_description_from_string(font_family);
-    pango_font_description_set_size(font_desc, font_size * PANGO_SCALE);
-    vte_terminal_set_font(terminal, font_desc);
-    pango_font_description_free(font_desc);
-}
-
-// دالة لتكبير الخط
-void increase_font_size(VteTerminal *terminal) {
-    PangoFontDescription *temp_font_desc = pango_font_description_from_string(cached_font_string);
-    double current_font_size = (double)pango_font_description_get_size(temp_font_desc) / PANGO_SCALE;
-    gchar *current_font_family = g_strdup(pango_font_description_get_family(temp_font_desc));
-    pango_font_description_free(temp_font_desc);
-
-    current_font_size += 1.0;
-
-    g_free(cached_font_string);
-    cached_font_string = g_strdup_printf("%s %g", current_font_family, current_font_size);
-
-    apply_font_settings(terminal, current_font_family, current_font_size);
-    g_free(current_font_family);
-
-    if (settings) {
-        g_settings_set_string(settings, "font-family", cached_font_string);
-    }
-}
-
-// دالة لتصغير الخط
-void decrease_font_size(VteTerminal *terminal) {
-    PangoFontDescription *temp_font_desc = pango_font_description_from_string(cached_font_string);
-    double current_font_size = (double)pango_font_description_get_size(temp_font_desc) / PANGO_SCALE;
-    gchar *current_font_family = g_strdup(pango_font_description_get_family(temp_font_desc));
-    pango_font_description_free(temp_font_desc);
-
-    if (current_font_size > 1.0) {
-        current_font_size -= 1.0;
+const char *helwan_font_string(void) {
+    if (!cached_font_string)
+        cached_font_string = helwan_cfg_get_string("font-family", HELWAN_DEFAULT_FONT);
+    if (!cached_font_string || !*cached_font_string) {
         g_free(cached_font_string);
-        cached_font_string = g_strdup_printf("%s %g", current_font_family, current_font_size);
-
-        apply_font_settings(terminal, current_font_family, current_font_size);
-
-        if (settings) {
-            g_settings_set_string(settings, "font-family", cached_font_string);
-        }
+        cached_font_string = g_strdup(HELWAN_DEFAULT_FONT);
     }
-    g_free(current_font_family);
+    return cached_font_string;
 }
 
-// دالة لإعادة الخط للوضع الافتراضي
-void reset_font_size(VteTerminal *terminal) {
+void helwan_set_font_string(const char *font_string) {
+    if (!font_string || !*font_string) return;
     g_free(cached_font_string);
-    cached_font_string = g_strdup("monospace 10");
-
-    PangoFontDescription *temp_font_desc = pango_font_description_from_string(cached_font_string);
-    double reset_font_size = (double)pango_font_description_get_size(temp_font_desc) / PANGO_SCALE;
-    gchar *reset_font_family = g_strdup(pango_font_description_get_family(temp_font_desc));
-    pango_font_description_free(temp_font_desc);
-
-    apply_font_settings(terminal, reset_font_family, reset_font_size);
-    g_free(reset_font_family);
-
-    if (settings) {
-        g_settings_set_string(settings, "font-family", cached_font_string);
-    }
+    cached_font_string = g_strdup(font_string);
+    helwan_cfg_set_string("font-family", cached_font_string);
 }
+
+void apply_font_string(VteTerminal *terminal, const char *font_string) {
+    PangoFontDescription *desc = pango_font_description_from_string(font_string);
+    vte_terminal_set_font(terminal, desc);
+    pango_font_description_free(desc);
+}
+
+// تغيير حجم الخط: يطبَّق على كل التبويبات ويُحفظ
+static void change_size(VteTerminal *terminal, double delta, gboolean reset) {
+    PangoFontDescription *desc = pango_font_description_from_string(helwan_font_string());
+    double size = (double)pango_font_description_get_size(desc) / PANGO_SCALE;
+    if (size <= 0) size = HELWAN_DEFAULT_FONT_SIZE;
+
+    size = reset ? HELWAN_DEFAULT_FONT_SIZE : CLAMP(size + delta, 4.0, 72.0);
+    pango_font_description_set_size(desc, (gint)(size * PANGO_SCALE));
+
+    gchar *s = pango_font_description_to_string(desc);
+    pango_font_description_free(desc);
+    helwan_set_font_string(s);
+    g_free(s);
+
+    HelwanTerminalWindow *win = helwan_window_of(GTK_WIDGET(terminal));
+    if (win) helwan_terminal_window_apply_settings(win);
+    else apply_font_string(terminal, helwan_font_string());
+}
+
+void increase_font_size(VteTerminal *terminal) { change_size(terminal, 1.0, FALSE); }
+void decrease_font_size(VteTerminal *terminal) { change_size(terminal, -1.0, FALSE); }
+void reset_font_size(VteTerminal *terminal)    { change_size(terminal, 0.0, TRUE); }

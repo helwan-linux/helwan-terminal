@@ -2,12 +2,12 @@
 <schemalist>
   <schema id="org.helwan_terminal.gschema" path="/org/helwan_terminal/gschema/">
     <key name="font-family" type="s">
-      <default>"monospace 10"</default>
+      <default>"JetBrains Mono, Fira Code, Cascadia Mono, Hack, DejaVu Sans Mono, Noto Sans Mono, monospace 11"</default>
       <summary>Terminal Font Family and Size</summary>
-      <description>Sets the font family and size for the terminal.</description>
+      <description>Sets the font family (comma separated fallbacks allowed) and size for the terminal.</description>
     </key>
     <key name="window-width" type="i">
-      <default>800</default>
+      <default>900</default>
       <summary>Default Window Width</summary>
       <description>Sets the default width of the terminal window.</description>
     </key>
@@ -17,9 +17,39 @@
       <description>Sets the default height of the terminal window.</description>
     </key>
     <key name="opacity" type="d">
-      <default>0.85</default>
-      <summary>Terminal Window Opacity</summary>
-      <description>Sets the opacity level of the terminal window (0.0 for fully transparent, 1.0 for fully opaque).</description>
+      <default>0.92</default>
+      <summary>Terminal Background Opacity</summary>
+      <description>Opacity of the terminal background (0.3 to 1.0). Text stays fully opaque. Needs a compositing window manager.</description>
+    </key>
+    <key name="color-scheme" type="s">
+      <default>"helwan-dark"</default>
+      <summary>Color Scheme</summary>
+      <description>One of: helwan-dark, tokyo-night, dracula, nord, one-dark, gruvbox-dark, solarized-dark, helwan-light.</description>
+    </key>
+    <key name="cursor-shape" type="s">
+      <default>"block"</default>
+      <summary>Cursor Shape</summary>
+      <description>One of: block, ibeam, underline.</description>
+    </key>
+    <key name="cursor-blink" type="b">
+      <default>true</default>
+      <summary>Cursor Blink</summary>
+      <description>Whether the cursor blinks.</description>
+    </key>
+    <key name="scrollback-lines" type="i">
+      <default>10000</default>
+      <summary>Scrollback Lines</summary>
+      <description>Number of lines kept in the scrollback buffer.</description>
+    </key>
+    <key name="shell" type="s">
+      <default>""</default>
+      <summary>Shell</summary>
+      <description>Shell to start. Empty means auto-detect from $SHELL.</description>
+    </key>
+    <key name="use-helwan-commands" type="b">
+      <default>true</default>
+      <summary>Use Helwan Commands</summary>
+      <description>Load the Helwan multilingual commands and shell integration when the shell is bash.</description>
     </key>
   </schema>
 </schemalist>

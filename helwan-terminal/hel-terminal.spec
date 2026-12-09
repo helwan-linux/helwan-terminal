@@ -1,5 +1,5 @@
 Name:           helwan-terminal
-Version:        0.1.5
+Version:        0.2.0
 Release:        1%{?dist}
 Summary:        Helwan Terminal
 
@@ -27,7 +27,7 @@ Helwan Terminal is a GTK3 and VTE-based terminal emulator developed for Helwan L
 %build
 meson setup builddir \
     --prefix=%{_prefix} \
-    -Ddistro=redhat
+    -Ddistro=auto
 
 meson compile -C builddir
 
@@ -54,5 +54,9 @@ if [ -x /usr/bin/glib-compile-schemas ]; then
 fi
 
 %changelog
+* Wed Dec 09 2026 Helwan Linux <helwanlinux@gmail.com> - 0.2.0-1
+- Universal commands script with automatic package manager detection
+- Real transparency, color schemes, URL opening, new CLI options
+
 * Tue Jul 21 2026 Saeed Badreldin <helwanlinux@gmail.com> - 0.1.5-1
 - Initial RPM package
